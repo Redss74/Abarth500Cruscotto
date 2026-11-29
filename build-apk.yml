@@ -1,7 +1,9 @@
-name: Build APK v2
+name: Build Abarth 595 OBD2 APK
 
 on:
   push:
+    branches: [ main ]
+  pull_request:
     branches: [ main ]
   workflow_dispatch:
 
@@ -19,6 +21,8 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      # L'Android SDK è già preinstallato sui runner GitHub (ANDROID_HOME).
+      # Basta accettare le licenze, così Gradle può scaricare i componenti mancanti.
       - name: Accetta licenze Android SDK
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
